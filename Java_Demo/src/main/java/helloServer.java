@@ -39,7 +39,7 @@ public class helloServer {
 
         // 3. Create another page at the address /about
         server.createContext("/about", exchange -> {
-            String message = "This server is part of my FSD practice.";
+            String message = "This server is part of my FSD practice. Built with Java.";
 
             exchange.sendResponseHeaders(200, message.length());
             OutputStream os = exchange.getResponseBody();
