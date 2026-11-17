@@ -92,7 +92,7 @@ public class helloServer {
         // 8. Create a page at /reset that sets the visit count back to 0
         server.createContext("/reset", exchange -> {
             visitCount = 0;
-            String message = "Visit count has been reset to 0";
+            String message = "Visit count has been reset to 0. Start counting again!";
 
             exchange.sendResponseHeaders(200, message.length());
             OutputStream os = exchange.getResponseBody();
