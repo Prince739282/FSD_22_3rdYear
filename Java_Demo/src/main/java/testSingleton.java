@@ -1,7 +1,8 @@
 class Student{
     String name;
     int age;
-    private static Student obj= new Student();
+//    private static Student obj= new Student();
+private static Student obj;
     Student(){
         name="XYZ";
         age=19;
@@ -14,7 +15,9 @@ class Student{
         System.out.println("Object Created");
     }
     static Student getObject(){
+        obj=new Student();
         return obj;
+
     }
 
 
