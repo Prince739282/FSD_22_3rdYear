@@ -15,7 +15,7 @@ private static Student obj;
         System.out.println("Object Created");
     }
     static Student getObject(){
-        obj=new Student();
+        if(obj==null) obj=new Student();
         return obj;
 
     }
