@@ -1,23 +1,21 @@
 class Student{
     String name;
     int age;
-//    private static Student obj= new Student();
-private static Student obj;
-    Student(){
+    private static Student obj;
+    private Student(){
         name="XYZ";
         age=19;
         System.out.println("Object Created");
 
     }
-    Student(String name,int age){
+    private Student(String name,int age){
         this.name=name;
         this.age=age;
         System.out.println("Object Created");
     }
-    static Student getObject(){
+    public static Student getObject(){
         if(obj==null) obj=new Student();
         return obj;
-
     }
 
 
