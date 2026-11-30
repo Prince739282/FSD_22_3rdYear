@@ -8,12 +8,14 @@ public class newCircle extends circle{
     }
     void display(){
         super.display();
+        calc_Perimeter();
         System.out.println("Perimeter="+perimeter);
     }
     void calc_Perimeter(){
         perimeter=2*super.pi*super.radius;
     }
     newCircle(newCircle c) {
-        this.radius = c.radius;
+        super(c.radius);
+        this.perimeter = c.perimeter;
     }
 }
