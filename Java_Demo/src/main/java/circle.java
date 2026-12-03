@@ -13,6 +13,7 @@ public class circle {
     }
     void display(){
         System.out.println("radius="+radius);
+        calc_Area();                          // CHANGED: calculate before printing
         System.out.println("Area="+area);
     }
     void calc_Area(){
