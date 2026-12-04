@@ -18,5 +18,6 @@ public class testCircle {
         c2.display();
         c3.calc_Area();
         c3.display();
+        c4.display();                       // CHANGED: test the copy constructor
     }
 }
