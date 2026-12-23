@@ -1,23 +1,67 @@
 class Car {
     String name;
     int speed;
+    int fuel;
+    boolean isOn;
 
-    Car(String name, int speed) {
+    // constructor: a new car is off and not moving
+    Car(String name, int fuel) {
         this.name = name;
-        this.speed = speed;
+        this.fuel = fuel;
+        this.speed = 0;
+        this.isOn = false;
+    }
+
+    void start() {
+        isOn = true;
+        System.out.println(name + " started");
+    }
+
+    void stop() {
+        isOn = false;
+        speed = 0;
+        System.out.println(name + " stopped");
+    }
+
+    void accelerate(int amount) {
+        if (isOn == false) {
+            System.out.println("Start " + name + " first");
+        } else {
+            speed = speed + amount;
+            System.out.println(name + " speed = " + speed);
+        }
+    }
+
+    void brake(int amount) {
+        speed = speed - amount;
+        if (speed < 0) {
+            speed = 0;
+        }
+        System.out.println(name + " speed = " + speed);
     }
 
     void display() {
-        System.out.println("Car = " + name + ", Speed = " + speed);
+        System.out.println("Car = " + name + ", Speed = " + speed
+                + ", Fuel = " + fuel + " litres, Running = " + isOn);
     }
 }
 
 public class testCar {
     public static void main(String[] args) {
-        Car c1 = new Car("Swift", 160);
-        Car c2 = new Car("Creta", 180);
+        Car c1 = new Car("Swift", 40);
+        Car c2 = new Car("Creta", 50);
 
+        // c1: start, speed up, slow down
+        c1.start();
+        c1.accelerate(60);
+        c1.accelerate(50);
+        c1.brake(30);
         c1.display();
+        c1.stop();
+        c1.display();
+
+        // c2: tries to accelerate without starting
+        c2.accelerate(40);
         c2.display();
     }
 }
