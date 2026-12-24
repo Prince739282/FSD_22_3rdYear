@@ -40,6 +40,11 @@ class Car {
         System.out.println(name + " speed = " + speed);
     }
 
+    void refuel(int litres) {
+        fuel = fuel + litres;
+        System.out.println(name + " fuel = " + fuel + " litres");
+    }
+
     void display() {
         System.out.println("Car = " + name + ", Speed = " + speed
                 + ", Fuel = " + fuel + " litres, Running = " + isOn);
@@ -62,6 +67,10 @@ public class testCar {
 
         // c2: tries to accelerate without starting
         c2.accelerate(40);
+        c2.display();
+
+        // c2: add fuel
+        c2.refuel(10);
         c2.display();
     }
 }
