@@ -26,6 +26,8 @@ class Car {
     void accelerate(int amount) {
         if (isOn == false) {
             System.out.println("Start " + name + " first");
+        } else if (fuel <= 0) {
+            System.out.println(name + " has no fuel");
         } else {
             speed = speed + amount;
             System.out.println(name + " speed = " + speed);
@@ -72,5 +74,11 @@ public class testCar {
         // c2: add fuel
         c2.refuel(10);
         c2.display();
+
+        // c3: has no fuel, so it cannot move
+        Car c3 = new Car("Nexon", 0);
+        c3.start();
+        c3.accelerate(30);
+        c3.display();
     }
 }
