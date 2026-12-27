@@ -30,6 +30,10 @@ class Car {
             System.out.println(name + " has no fuel");
         } else {
             speed = speed + amount;
+            if (speed > 180) {
+                speed = 180;
+                System.out.println(name + " reached max speed");
+            }
             System.out.println(name + " speed = " + speed);
         }
     }
@@ -62,6 +66,7 @@ public class testCar {
         c1.start();
         c1.accelerate(60);
         c1.accelerate(50);
+        c1.accelerate(100);     // goes over 180, so it is limited
         c1.brake(30);
         c1.display();
         c1.stop();
