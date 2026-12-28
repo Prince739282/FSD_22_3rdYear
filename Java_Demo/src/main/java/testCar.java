@@ -51,6 +51,10 @@ class Car {
         System.out.println(name + " fuel = " + fuel + " litres");
     }
 
+    boolean isMoving() {
+        return speed > 0;
+    }
+
     void display() {
         System.out.println("Car = " + name + ", Speed = " + speed
                 + ", Fuel = " + fuel + " litres, Running = " + isOn);
@@ -69,8 +73,10 @@ public class testCar {
         c1.accelerate(100);     // goes over 180, so it is limited
         c1.brake(30);
         c1.display();
+        System.out.println("Swift moving? " + c1.isMoving());
         c1.stop();
         c1.display();
+        System.out.println("Swift moving? " + c1.isMoving());
 
         // c2: tries to accelerate without starting
         c2.accelerate(40);
