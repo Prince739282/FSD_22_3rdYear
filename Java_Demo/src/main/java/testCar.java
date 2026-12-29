@@ -61,6 +61,21 @@ class Car {
     }
 }
 
+// New class: a Driver who can drive a Car
+class Driver {
+    String name;
+
+    Driver(String name) {
+        this.name = name;
+    }
+
+    void drive(Car car) {
+        System.out.println(name + " is driving " + car.name);
+        car.start();
+        car.accelerate(50);
+    }
+}
+
 public class testCar {
     public static void main(String[] args) {
         Car c1 = new Car("Swift", 40);
@@ -91,5 +106,10 @@ public class testCar {
         c3.start();
         c3.accelerate(30);
         c3.display();
+
+        // Driver drives c2
+        Driver d1 = new Driver("Rahul");
+        d1.drive(c2);
+        c2.display();
     }
 }
