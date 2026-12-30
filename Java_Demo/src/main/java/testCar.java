@@ -76,6 +76,24 @@ class Driver {
     }
 }
 
+// New class: a Garage that keeps many cars
+class Garage {
+    String name;
+    Car[] cars;
+
+    Garage(String name, Car[] cars) {
+        this.name = name;
+        this.cars = cars;
+    }
+
+    void showCars() {
+        System.out.println("Garage = " + name);
+        for (int i = 0; i < cars.length; i++) {
+            cars[i].display();
+        }
+    }
+}
+
 public class testCar {
     public static void main(String[] args) {
         Car c1 = new Car("Swift", 40);
@@ -111,5 +129,9 @@ public class testCar {
         Driver d1 = new Driver("Rahul");
         d1.drive(c2);
         c2.display();
+
+        // Garage keeps all three cars
+        Garage g1 = new Garage("City Garage", new Car[]{c1, c2, c3});
+        g1.showCars();
     }
 }
