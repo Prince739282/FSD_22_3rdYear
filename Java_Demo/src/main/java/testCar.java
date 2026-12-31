@@ -92,6 +92,16 @@ class Garage {
             cars[i].display();
         }
     }
+
+    int countRunning() {
+        int count = 0;
+        for (int i = 0; i < cars.length; i++) {
+            if (cars[i].isOn) {
+                count++;
+            }
+        }
+        return count;
+    }
 }
 
 public class testCar {
@@ -133,5 +143,6 @@ public class testCar {
         // Garage keeps all three cars
         Garage g1 = new Garage("City Garage", new Car[]{c1, c2, c3});
         g1.showCars();
+        System.out.println("Cars running = " + g1.countRunning());
     }
 }
