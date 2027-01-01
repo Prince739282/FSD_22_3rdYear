@@ -104,6 +104,20 @@ class Garage {
     }
 }
 
+// New class: a Mechanic who can fill fuel in a Car
+class Mechanic {
+    String name;
+
+    Mechanic(String name) {
+        this.name = name;
+    }
+
+    void fillTank(Car car) {
+        System.out.println(name + " is filling " + car.name);
+        car.refuel(20);
+    }
+}
+
 public class testCar {
     public static void main(String[] args) {
         Car c1 = new Car("Swift", 40);
@@ -144,5 +158,10 @@ public class testCar {
         Garage g1 = new Garage("City Garage", new Car[]{c1, c2, c3});
         g1.showCars();
         System.out.println("Cars running = " + g1.countRunning());
+
+        // Mechanic fills fuel in c3
+        Mechanic m1 = new Mechanic("Suresh");
+        m1.fillTank(c3);
+        c3.display();
     }
 }
